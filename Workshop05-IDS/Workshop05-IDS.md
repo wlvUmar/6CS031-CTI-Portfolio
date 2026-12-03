@@ -46,4 +46,4 @@ The approach is fast and easy to explain, and feature importance gives an analys
 
 ## 7. Files
 
-Notebooks: 02_preprocessing.ipynb and 03_kdd_experiment.ipynb. Plots are in the screenshots folder. Tables are saved as CSV in results/.
+Personalised dataset: UmarTolibov_61872.csv. Notebooks: 02_preprocessing.ipynb and 03_kdd_experiment.ipynb. Plots are in the screenshots folder. Tables are saved as CSV in results/.
