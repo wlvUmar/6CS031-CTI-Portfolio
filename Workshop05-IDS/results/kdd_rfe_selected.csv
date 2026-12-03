@@ -1,0 +1,16 @@
+RFE-selected feature
+cat__service_http
+cat__service_private
+cat__flag_SF
+remainder__src_bytes
+remainder__dst_bytes
+remainder__hot
+remainder__count
+remainder__srv_serror_rate
+remainder__same_srv_rate
+remainder__diff_srv_rate
+remainder__dst_host_count
+remainder__dst_host_srv_count
+remainder__dst_host_same_srv_rate
+remainder__dst_host_same_src_port_rate
+remainder__bytes_ratio

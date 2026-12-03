@@ -1,0 +1,16 @@
+,importance
+remainder__src_bytes,0.10326850249061781
+remainder__same_srv_rate,0.09658776158462416
+remainder__diff_srv_rate,0.09117615201829095
+remainder__count,0.08803611334190511
+cat__service_private,0.06633832082078273
+remainder__dst_host_same_srv_rate,0.06187329240441921
+remainder__dst_host_serror_rate,0.05975011887111073
+cat__flag_SF,0.04816030677430771
+remainder__dst_host_diff_srv_rate,0.045650788685928256
+remainder__dst_bytes,0.03848224450174026
+remainder__dst_host_srv_count,0.038036319967865544
+cat__flag_S0,0.03292465427704741
+remainder__dst_host_srv_serror_rate,0.02539657442658453
+remainder__bytes_ratio,0.024713415285834702
+remainder__dst_host_count,0.019262375994203412
