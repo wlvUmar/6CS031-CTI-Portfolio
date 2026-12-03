@@ -6,7 +6,7 @@
 
 **Key locations.** Both were born in Barcelona, Spain, according to Wikipedia. Their production company, Funicular Films, is based in Barcelona. The company's About Us page names Barcelona as its founding location, but the team page gives no headquarters address.
 
-**Organisational affiliation.** Funicular Films is a Barcelona production company created in 2021. Its founding partners are Aina Clotet, Jan Andreu, Marc Clotet and Marta Baldó. Its credits include the TV series *This Is Not Sweden* and the film *Viva*, in which it holds a 40% stake in the production companies. This shared company is the main link between the two people.
+**Organisational affiliation.** Funicular Films is a Barcelona production company created in 2021. Its founding partners are Aina Clotet, Jan Andreu, Marc Clotet and Marta Baldó. Its credits include the TV series *This Is Not Sweden* and the film *Viva*, in which it holds a 40% stake in the production companies.
 
 **Aina Clotet.** Spanish actress and director, known for Catalan TV, including series on TV3 such as *Estació d'enllaç* and *Infidels*. She directs and stars in *Alive* (Catalan: *Viva*), a 2026 drama selected for Cannes Critics' Week. Her short film *Tiger* was nominated for a Gaudí award in 2015.
 
@@ -73,14 +73,10 @@ Note: these were read manually, because the Maltego Wayback transform was unavai
 
 These listings are from 2017 and may be out of date.
 
-![figure](screenshots/W2_01.png)
-
-Figure 6: Footer of the marcclotet.com snapshot, 29 June 2017, showing the official-site statement and both domains.
-
 ## Limitations
 
 - The Maltego Wayback Machine transform was not available, so the 2017 archive was read manually.
-- The live marc-clotet.com and marcclotet.com sites could not be reached. The 2017 archive is the most recent evidence.
+- The live marc-clotet.com and marcclotet.com sites returned no usable page (Not Found) on the check dates. The 2017 archive is the most recent evidence.
 - Wikipedia's birthplace claim was not checked against primary sources. Wikipedia pages change over time, so dates should be re-checked before submission.
 - Maltego results that could not be matched to verified pages were not used, including people with the same surname.
 

@@ -76,7 +76,7 @@ These values come from the ANY.RUN configuration output. The mailbox belongs to 
 
 ### Report
 
-The sample is an AgentTesla infostealer. It starts a second process, RegSvcs.exe (PID 5236), which is a legitimate Microsoft .NET utility. RegSvcs.exe reads saved credentials from email, FTP and VPN programs, then connects to the SMTP server mail.pgsu.co.id on port 587 (107.178.108.41, geolocated to the US). Stolen data is sent through the attacker's mailbox. Port 587 is the standard mail submission port, so the traffic looks like normal email and can pass simple filters. The traffic is SMTP rather than HTTP, so a network that allows outbound mail will not block it by default.
+The sample is an AgentTesla infostealer. It starts a second process, RegSvcs.exe (PID 5236), which is a legitimate Microsoft .NET utility. RegSvcs.exe reads saved credentials from email, FTP and VPN programs, then connects to the SMTP server mail.pgsu.co.id on port 587 (107.178.108.41, geolocated to the US). Stolen data is sent through the attacker's mailbox. Port 587 is the standard mail submission port, so the traffic looks like normal email and can pass simple filters. The traffic is SMTP rather than HTTP, so a network that allows outbound mail may not block it.
 
 The sample also drops temporary files and activates UltraVNC and a remote management tool, which gives the attacker remote access in addition to the stolen credentials.
 
@@ -153,7 +153,7 @@ ANY.RUN analysis, run on 6 October 2025 on Windows 10 64-bit: https://app.any.ru
 | 2368 | fcc7ff10…daa9.exe (Desktop) | The sample. Drops and starts its service copy |
 | 7068 | fcc7ff10…daa9.exe | Starts itself and changes proxy settings |
 | 7256 | C:\Windows\SysWOW64\4356f0a | Dropped copy. Runs as a Windows service (SYSTEM) and makes the DNS and HTTPS requests |
-| 2428 | svchost.exe (Dnscache) | Not verified in this run |
+| 2428 | svchost.exe (Dnscache) | Shown in the run's process list; not analysed |
 
 ![ANY.RUN process list for Task 2 sample 2](screenshots/W3_06.png)
 

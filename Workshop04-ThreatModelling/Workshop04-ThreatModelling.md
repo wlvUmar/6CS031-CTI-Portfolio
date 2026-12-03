@@ -28,7 +28,7 @@ Trust boundaries: Internet (users' browsers), DMZ (web portal), and internal net
 
 ### 4. STRIDE analysis (two mitigations per category)
 
-The threats below were taken from the Threat Modeling Tool analysis for this model, with each one matched to a mitigation in the table.
+The threats below are written for this model. Section 5 matches them to the tool's own threat list.
 
 | STRIDE category | Threat | Mitigations |
 | --- | --- | --- |
@@ -63,13 +63,13 @@ The tool lists 52 threats for this model: 18 *Mitigation Implemented* and 34 *No
 | Elevation of privilege | Elevation by Changing the Execution Flow in Authentication Handler (51) | The handler runs with minimal permissions and token checks run on the server. | Not Started |
 | Elevation of privilege | Elevation by Changing the Execution Flow in Web Portal (40) | The role comes from the server-side session, not a request parameter, and every route checks it. | Not Started |
 
-The tool lists only one Information Disclosure threat (46), so no second entry is needed. The Not Started rows are planned mitigations, not implemented controls.
+Information Disclosure has one tool threat (46). The Not Started rows are planned mitigations, not implemented controls.
 
 ### 6. Threat model information
 
 Review participants: Umar Tolibov (owner and contributor). Description: web portal that gives students and staff access to Canvas and the attendance database, with university SSO sign-in, Canvas launch requests and an audit log.
 
-## 7. Review of the Figure 6 sample model (Canvas Threat Model)
+### 7. Review of the Figure 6 sample model (Canvas Threat Model)
 
 Components in the Figure 6 sample: Staff User and Student User (external entities); User Workstation, Browser Client, External Boundary Firewall, VPN Gateway, Web Portal Server, Attendance Application, Staff AD Domain Controller and Student AD Domain Controller (processes); Attendance SQL Database (data store); Data Center Trust Border Boundary. Flows use HTTPS, IPsec, IPsec-Authenticated and IPsec Logon Request.
 

@@ -56,7 +56,7 @@ As a manual check, I compared two CVEs from Ubuntu's security notices with the i
 | openssh-server | 1:8.9p1-3ubuntu0.18 | CVE-2026-59995: sftp could write downloaded files to unintended locations | 1:8.9p1-3ubuntu0.16 ([USN-8533-1](https://ubuntu.com/security/notices/USN-8533-1)) | Yes |
 | curl / libcurl4 | 7.81.0-1ubuntu1.30 | CVE-2026-18924: HTTP/2 Server Push streams could crash curl or allow code execution | 7.81.0-1ubuntu1.29 ([USN-8820-1](https://ubuntu.com/security/notices/USN-8820-1)) | Yes |
 
-Both installed versions are newer than the fixed versions, so both CVEs appear patched. The notices give no CVSS scores, so I have not labelled them critical. Ubuntu back-ports fixes without changing version numbers, so the notice's fixed-version list is the reliable check.
+Both installed versions are newer than the fixed versions, so both CVEs appear patched. The notices give no CVSS scores, so I have not labelled them critical. Ubuntu back-ports fixes without changing the upstream version, so the notice's fixed-version list is the reliable check.
 
 ![Ubuntu security notice for OpenSSH, with CVE-2026-59995 visible](screenshots/W7_cve_openssh_notice.png)
 
@@ -72,7 +72,7 @@ Both installed versions are newer than the fixed versions, so both CVEs appear p
 
 ## 6. Reflection
 
-Wazuh turns raw logs into prioritised alerts: an agent sends events, rules score them, and the dashboard shows them. Rule levels separate a noisy stream from a short list an analyst can act on, which is the real value of the tool. Setup was slower than the lab suggested. The 11 GB vulnerability database filled the disk and kept the scanner busy, so I could not get Wazuh's CVE results in time. Checking the packages by hand showed that version numbers alone are unreliable on Ubuntu, because patched packages keep old version numbers. For a real deployment I would plan disk and memory first, and confirm the vulnerability feed has finished before trusting its results.
+Wazuh turns raw logs into prioritised alerts: an agent sends events, rules score them, and the dashboard shows them. Rule levels separate a noisy stream from a short list an analyst can act on, which is the real value of the tool. Setup was slower than the lab suggested. The 11 GB vulnerability database filled the disk and kept the scanner busy, so I could not get Wazuh's CVE results in time. Checking the packages by hand showed that the version number alone does not prove a fix on Ubuntu, because fixes are back-ported into the same upstream version. For a real deployment I would plan disk and memory first, and confirm the vulnerability feed has finished before trusting its results.
 
 ## Changes from the lab sheet
 

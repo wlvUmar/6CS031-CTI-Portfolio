@@ -40,7 +40,7 @@ The first Hydra run produced no SSH alerts. The agent was not reading `/var/log/
 hydra -l student -P /usr/share/wordlists/wfuzz/others/common_pass.txt ssh://<endpoint-ip>
 ```
 
-Hydra found a valid password for `student` on attempt 31 of 52: `password`. The valid password was 31st in a 52-entry list, so about 60 per cent of the candidates were tried.
+Hydra found a valid password for `student` on attempt 31 of 52. The valid password was 31st in a 52-entry list, so about 60 per cent of the candidates were tried.
 
 ## 4. Detection in Wazuh
 
