@@ -1,8 +1,8 @@
 # 6CS031 Cyber Threat Intelligence – Portfolio Evidence
 
-Umar Tolibov (2461872), University of Wolverhampton, Semester 1, 2026-27.
+Umar Tolibov (2461872), University of Wolverhampton, 2026-27.
 
-This repository holds the practical portfolio for the module. Each workshop has its own folder containing everything for that workshop: the Word report submitted on Canvas, the Markdown copy for GitHub, screenshots, and any data, notebooks or tool files.
+This repository holds the practical portfolio for the module. Each workshop has its own folder containing everything for workshops: the Word report , the Markdown copy for GitHub, screenshots, and any data, notebooks or tool files.
 
 The all-in-one Word document, [Umar-Tolibov-2461872-6CS031-Portfolio.docx](Umar-Tolibov-2461872-6CS031-Portfolio.docx), compiles workshops 1–10 into one file.
 
