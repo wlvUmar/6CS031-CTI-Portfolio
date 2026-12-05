@@ -23,7 +23,7 @@
 
 ![ANY.RUN process list for the Task 1 sample](screenshots/W3_01.png)
 
-The sample was analysed in ANY.RUN's interactive sandbox. Each hash identifies the same file in MD5, SHA1 and SHA256 form, so it can be matched in other tools.
+The MD5, SHA1 and SHA256 values are hashes of the same file, so other tools can match it by any of the three.
 
 ### Network IoCs
 
@@ -43,7 +43,7 @@ The sample was analysed in ANY.RUN's interactive sandbox. Each hash identifies t
 
 ### Malware configuration
 
-The sample's configuration includes an SMTP login that it uses to send stolen data:
+The configuration includes an SMTP login linked to sending stolen data:
 
 | **Field** | **Value** |
 | --- | --- |
@@ -53,7 +53,7 @@ The sample's configuration includes an SMTP login that it uses to send stolen da
 | Username | Present (a pgsu.co.id mailbox address; withheld) |
 | Password | Present (withheld) |
 
-These values come from the ANY.RUN configuration output. The mailbox belongs to a third party, so they are shown only as indicators.
+Values are from ANY.RUN output. The username and password belong to a third-party mailbox, so they are withheld here.
 
 ### File IoCs (dropped files)
 
@@ -66,7 +66,7 @@ These values come from the ANY.RUN configuration output. The mailbox belongs to 
 
 ### TTPs (MITRE ATT&CK)
 
-| **Technique** | **ID** | **Evidence in the report** |
+| **Technique** | **ID** | **Evidence in the ANY.RUN report** |
 | --- | --- | --- |
 | User execution | T1204.002 | The sample was run manually (PID 7544) |
 | Credentials from password stores | T1555 | Possible theft of email, FTP and VPN credentials |
@@ -76,13 +76,13 @@ These values come from the ANY.RUN configuration output. The mailbox belongs to 
 
 ### Report
 
-The sample is an AgentTesla infostealer. It starts a second process, RegSvcs.exe (PID 5236), which is a legitimate Microsoft .NET utility. RegSvcs.exe reads saved credentials from email, FTP and VPN programs, then connects to the SMTP server mail.pgsu.co.id on port 587 (107.178.108.41, geolocated to the US). Stolen data is sent through the attacker's mailbox. Port 587 is the standard mail submission port, so the traffic looks like normal email and can pass simple filters. The traffic is SMTP rather than HTTP, so a network that allows outbound mail may not block it.
+The sample is an AgentTesla infostealer. It starts RegSvcs.exe (PID 5236), the .NET Services Installation Tool (Microsoft, n.d.), which the ANY.RUN report records as possibly reading saved credentials from email, FTP and VPN programs. It then connects to the SMTP server mail.pgsu.co.id on port 587 (107.178.108.41, geolocated to the US) and attempts to send stolen data through the attacker's mailbox. Port 587 is the standard mail submission port, so this traffic may look like normal email. Whether it passes simple filters was not tested.
 
-The sample also drops temporary files and activates UltraVNC and a remote management tool, which gives the attacker remote access in addition to the stolen credentials.
+The ANY.RUN report links activity to UltraVNC and a remote management tool, suggesting possible remote access alongside credential theft.
 
-**Attacker's goal:** steal login details and personal data, then send them out by email.
+**Attacker's goal:** steal login details and send them out by email.
 
-The network traffic and dropped files point to one goal: collecting credentials for misuse and keeping a remote session open.
+The SMTP traffic suggests credential theft, and the UltraVNC and RMM detections suggest a remote session may have been kept open.
 
 **Indicators to block or hunt for:** 107.178.108.41, pgsu.co.id, mail.pgsu.co.id, the hashes above, and outbound SMTP from RegSvcs.exe.
 
@@ -109,7 +109,7 @@ ANY.RUN analysis, run on 5 June 2026 on Windows 10 64-bit: https://app.any.run/t
 | Field | Value |
 | --- | --- |
 | C2 hostname | 630004cm.nyashtech.top |
-| C2 URL | http://630004cm.nyashtech.top/PollGeoDatalifepublic.php (from MalwareBazaar) |
+| C2 URL | http://630004cm.nyashtech.top/PollGeoDatalifepublic.php |
 | Protocol and port | HTTP, port 80 |
 | C2 IP address | Not observed (the hostname did not resolve in this run) |
 
@@ -120,11 +120,11 @@ ANY.RUN analysis, run on 5 June 2026 on Windows 10 64-bit: https://app.any.run/t
 | 1.exe (dropped by Logger.exe) | 4E2C3489EC26807D69F9171479886188 | 33466D0C92E0FB64D98B89CA503976B86CFD5400C387AEB9DD66F096B4C14CA9 |
 | Log files on Desktop (for example ZEZkHHFz.log) | Not recorded | Not recorded |
 
-Several techniques use built-in tools such as cmd.exe and PING.EXE. These are normal on Windows and harder to block than unknown programs.
+Several techniques use built-in tools such as cmd.exe and PING.EXE, which are not reliable indicators on their own.
 
 #### Persistence (scheduled tasks)
 
-Scheduled tasks run copies of files from C:\Users\Default\Cookies\conhost.exe, C:\Windows\Registration\CRMLog\RuntimeBroker.exe, C:\Users\admin\PrintHood\spoolsv.exe, C:\Users\Public\Libraries\conhost.exe, C:\Users\All Users\USOShared\sppsvc.exe and the Temp copy of 1.exe. The task names copy real Windows names.
+Scheduled tasks run copies of files from C:\Users\Default\Cookies\conhost.exe, C:\Windows\Registration\CRMLog\RuntimeBroker.exe, C:\Users\admin\PrintHood\spoolsv.exe, C:\Users\Public\Libraries\conhost.exe, C:\Users\All Users\USOShared\sppsvc.exe and the Temp copy of 1.exe. The task names imitate real Windows names.
 
 #### TTPs (MITRE ATT&CK)
 
@@ -136,11 +136,11 @@ Scheduled tasks run copies of files from C:\Users\Default\Cookies\conhost.exe, C
 | Command and scripting interpreter (batch) | T1059.003 | cmd.exe runs a .bat file |
 | Time-based evasion | T1497.003 | PING.EXE delay |
 | Steal web session cookie | T1539 | Reads browser cookies |
-| Remote access software | T1219 | DCRat remote access trojan |
+| Application layer protocol: web protocols | T1071.001 | DCRat C2 over HTTP to 630004cm.nyashtech.top |
 
-The scheduled tasks copy the malware into several locations under legitimate-sounding names, so removing the running process alone is not enough.
+Several copies in different locations suggest that removing the running process alone may not be enough.
 
-**Attacker's goal:** remote access and data theft. DCRat gives control of the machine and steals browser cookies, and the scheduled tasks keep it running after restarts.
+**Attacker's goal:** remote access and data theft. The run shows DCRat reading browser cookies; the scheduled tasks would keep it running after restarts.
 
 ### Sample 2: 960d09b9aad1a3ddcca61ba912ffdd0b
 
@@ -152,7 +152,7 @@ ANY.RUN analysis, run on 6 October 2025 on Windows 10 64-bit: https://app.any.ru
 | --- | --- | --- |
 | 2368 | fcc7ff10…daa9.exe (Desktop) | The sample. Drops and starts its service copy |
 | 7068 | fcc7ff10…daa9.exe | Starts itself and changes proxy settings |
-| 7256 | C:\Windows\SysWOW64\4356f0a | Dropped copy. Runs as a Windows service (SYSTEM) and makes the DNS and HTTPS requests |
+| 7256 | C:\Windows\SysWOW64\4356f0a | Dropped copy. Runs as a Windows service (SYSTEM) and makes the resolver and web requests |
 | 2428 | svchost.exe (Dnscache) | Shown in the run's process list; not analysed |
 
 ![ANY.RUN process list for Task 2 sample 2](screenshots/W3_06.png)
@@ -163,8 +163,8 @@ ANY.RUN analysis, run on 6 October 2025 on Windows 10 64-bit: https://app.any.ru
 | --- | --- |
 | C2 domains | spi1.tyui54345.xyz, spi2.zxcv56745.xyz, spi3.tyui54345.xyz, 0d78fe00f48f2148.tyui54345.xyz |
 | Download domains | down.nugong.asia, down.xy58.top |
-| Protocol | HTTPS, and DNS-over-HTTPS (dns.alidns.com, 223.5.5.5, 223.6.6.6) |
-| C2 IP and port | Not identified in the report |
+| Protocol | HTTPS, and DNS lookups through the resolver APIs of dns.alidns.com, 223.5.5.5 and 223.6.6.6 over HTTP and HTTPS |
+| C2 IP and port | Not identified in the ANY.RUN report |
 
 #### System IoCs
 
@@ -181,41 +181,13 @@ ANY.RUN analysis, run on 6 October 2025 on Windows 10 64-bit: https://app.any.ru
 | --- | --- | --- |
 | Create or modify system process: Windows service | T1543.003 | The dropped copy runs as a service under SYSTEM |
 | Modify registry | T1112 | Proxy and zone settings changed in HKCU |
-| Application layer protocol: web protocols | T1071.001 | HTTPS C2 and DNS-over-HTTPS lookups |
-| Protocol tunnelling / encrypted DNS | T1572 | DNS queries sent over HTTPS |
+| Application layer protocol: web protocols | T1071.001 | HTTPS C2, and resolver API lookups over HTTP and HTTPS |
+| Protocol tunnelling / encrypted DNS | T1572 | DNS queries sent over HTTP and HTTPS to a public resolver API |
 
-The ANY.RUN run shows the backdoor installing itself as a service and changing proxy settings, which keeps it running and affects the user's browser traffic.
+The run shows the backdoor installing itself as a service and changing proxy settings, which may keep it running and affect browser traffic.
 
-**Attacker's goal:** persistent remote access. The follow-on files pulled from the download domains are not shown in the report, so that activity is unconfirmed.
+**Attacker's goal:** persistent remote access. The ANY.RUN report shows no follow-on files from the download domains, so that activity is unconfirmed.
 
-## Workshop 3: Task 2 Threat Intelligence (Public Sources)
+## References
 
-Public sources confirm the family and hashes, but they do not show runtime behaviour, so this section is kept separate from the ANY.RUN analysis.
-
-### Sample 1: 61c51c7ab209978d127693a8837c3fb65f16a8315d511aa84e0b8c9129afc434
-
-| Field | Value |
-| --- | --- |
-| Source | MalwareBazaar: https://bazaar.abuse.ch/sample/61c51c7ab209978d127693a8837c3fb65f16a8315d511aa84e0b8c9129afc434 |
-| Malware family | DCRat (signature DCRat, tags DCRat, exe) |
-| Verdict | Malicious. 15 vendor detections. |
-| File name | 61C51C7AB209978D127693A8837C3FB65F16A8315D511.exe |
-| File type and size | Windows executable (PE), 7,536,640 bytes |
-| MD5 | 5446af14bfb2bf63ec1b409a0752f2bb |
-| SHA1 | 2d0ed53f2bab261a09e50e35b95f896ddf6dd688 |
-| SHA256 | 61c51c7ab209978d127693a8837c3fb65f16a8315d511aa84e0b8c9129afc434 |
-| SHA3-384 | 46c449f1f67334046fe76bcbad120afbe7dcbe13896b40dfc801fc4699f94d57d087853117cd6fc81b447aac91dec281 |
-| imphash | d59a4a699610169663a929d37c90be43 |
-| C2 | http://630004cm.nyashtech.top/PollGeoDatalifepublic.php |
-| First seen | 2024-05-05 08:15:09 UTC |
-| Downloads / uploads | 411 downloads, 1 upload. Origin country NL. |
-| Packer | .NET Reactor (YARA: INDICATOR_EXE_Packed_DotNetReactor) |
-| Other YARA hits | BitcoinAddress, PE_Potentially_Signed_Digital_Certificate |
-| Capabilities (static) | Starts shell commands, creates processes and files, uses temp and system directories |
-| Similar samples | 240 on MalwareBazaar (Threatray) |
-
-Runtime behaviour, process names and TTPs come from the ANY.RUN analysis above, not from public sources.
-
-### Sample 2: 960d09b9aad1a3ddcca61ba912ffdd0b
-
-No MalwareBazaar record or other public source was found for this hash. The threat intelligence check for sample 2 therefore relies entirely on the ANY.RUN run, which limits how strongly it can be linked to a known group or family.
+Microsoft (n.d.) *Regsvcs.exe (.NET Services Installation Tool)*. Available at: https://learn.microsoft.com/en-us/dotnet/framework/tools/regsvcs-exe-net-services-installation-tool.

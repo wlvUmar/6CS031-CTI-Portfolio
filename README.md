@@ -1,38 +1,65 @@
-# 6CS031 Cyber Threat Intelligence – Portfolio Evidence
+# 6CS031 Cyber Threat Intelligence: Practical Portfolio
 
-Umar Tolibov (2461872), University of Wolverhampton, 2026-27.
+Umar Tolibov (2461872) · University of Wolverhampton · 2026-27
 
-This repository holds the practical portfolio for the module. Each workshop has its own folder containing everything for workshops: the Word report , the Markdown copy for GitHub, screenshots, and any data, notebooks or tool files.
+Ten workshop write-ups. The workshops cover reconnaissance, malware analysis, threat modelling, detection, the dark web and intelligence sharing. Each report below opens directly on GitHub. The Word copies are the versions submitted on Canvas.
 
-The all-in-one Word document, [Umar-Tolibov-2461872-6CS031-Portfolio.docx](Umar-Tolibov-2461872-6CS031-Portfolio.docx), compiles workshops 1–10 into one file.
+**Full portfolio in one file:** [Umar-Tolibov-2461872-6CS031-Portfolio.docx](Umar-Tolibov-2461872-6CS031-Portfolio.docx)
 
-| # | Workshop | Word (Canvas) | Markdown (GitHub) | Evidence | Status |
-|---|---|---|---|---|---|
-| 1 | Threat types and Shodan exposure search | [docx](Workshop01-Shodan/Umar-Tolibov-2461872-6CS031-Workshop01-Shodan.docx) | [md](Workshop01-Shodan/Workshop01-Shodan.md) | [screenshots](Workshop01-Shodan/screenshots) | Complete |
-| 2 | Person of Interest investigation with Maltego | [docx](Workshop02-Maltego/Umar-Tolibov-2461872-6CS031-Workshop02-Maltego.docx) | [md](Workshop02-Maltego/Workshop02-Maltego.md) | [screenshots and graphs](Workshop02-Maltego/screenshots) | Complete |
-| 3 | Malware analysis with ANY.RUN | [docx](Workshop03-ANYRUN/Umar-Tolibov-2461872-6CS031-Workshop03-ANYRUN.docx) | [md](Workshop03-ANYRUN/Workshop03-ANYRUN.md) | [screenshots](Workshop03-ANYRUN/screenshots) | Complete |
-| 4 | Threat modelling with Microsoft TMT | [docx](Workshop04-ThreatModelling/Umar-Tolibov-2461872-6CS031-Workshop04-ThreatModelling.docx) | [md](Workshop04-ThreatModelling/Workshop04-ThreatModelling.md) | [TMT model and report](Workshop04-ThreatModelling/evidence) | Complete |
-| 5 | Machine learning for IDS (KDD Cup 99) | [docx](Workshop05-IDS/Umar-Tolibov-2461872-6CS031-Workshop05-IDS.docx) | [md](Workshop05-IDS/Workshop05-IDS.md) | [notebooks, results, screenshots](Workshop05-IDS) | Complete |
-| 6 | Dark web and the Hidden Service Protocol | [docx](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-DarkWeb.docx) + [Task 1 docx](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-Task1-Ransomware-Summary.docx) | [md](Workshop06-DarkWeb/Workshop06-DarkWeb.md) + [Task 1 md](Workshop06-DarkWeb/Workshop06-Task1-Ransomware-Summary.md) | [screenshots](Workshop06-DarkWeb/screenshots) | Complete (Task 1: group sites not reached, see report) |
-| 7 | Wazuh: installation and agents | [docx](Workshop07-Wazuh/Umar-Tolibov-2461872-6CS031-Workshop07-Wazuh.docx) | [md](Workshop07-Wazuh/Workshop07-Wazuh.md) | [screenshots](Workshop07-Wazuh/screenshots) | Complete (vulnerability scan incomplete, see report) |
-| 8 | Wazuh: detecting a brute-force attack | [docx](Workshop08-Wazuh/Umar-Tolibov-2461872-6CS031-Workshop08-Wazuh.docx) | [md](Workshop08-Wazuh/Workshop08-Wazuh.md) | [screenshots](Workshop08-Wazuh/screenshots) | Complete |
-| 9 | Introduction to MISP: setup | [docx](Workshop09-MISP-Setup/Umar-Tolibov-2461872-6CS031-Workshop09-MISP-Setup.docx) | [md](Workshop09-MISP-Setup/Workshop09-MISP-Setup.md) | [screenshots](Workshop09-MISP-Setup/screenshots) | Complete |
-| 10 | Threat intelligence sharing with MISP | [docx](Workshop10-MISP/Umar-Tolibov-2461872-6CS031-Workshop10-MISP.docx) | [md](Workshop10-MISP/Workshop10-MISP.md) | [screenshots](Workshop10-MISP/screenshots) | Complete (sample details from search results, see report) |
+---
 
+## Reconnaissance and OSINT
 
-## Workshop summaries
+**Workshop 1: Threat types and Shodan.** Five common threat types are defined. Shodan searches then locate a UK FTP host and three exposed services: a MongoDB 2.6.3 database, an nginx 1.18.0 server and a Modbus PLC runtime.
+[Report](Workshop01-Shodan/Workshop01-Shodan.md) · [Word](Workshop01-Shodan/Umar-Tolibov-2461872-6CS031-Workshop01-Shodan.docx) · [Screenshots](Workshop01-Shodan/screenshots)
 
-- **Workshop 1 – Shodan.** Five threat types (phishing, ransomware, DDoS, botnets, MITM) defined, then exposure searches for open services.
-- **Workshop 2 – Maltego.** OSINT link analysis of a person of interest, using public pages and archived copies, with personal contact details left out.
-- **Workshop 3 – ANY.RUN.** Dynamic analysis of malware samples, including DCRat, with ATT&CK mapping and indicators of compromise.
-- **Workshop 4 – Threat modelling.** Data flow diagram of a student and staff attendance portal linked to Canvas, analysed with STRIDE and matched to mitigations.
-- **Workshop 5 – ML for IDS.** Classifiers trained on a personalised KDD Cup 99 sample, with feature-importance and RFE analysis.
-- **Workshop 6 – Dark web.** The Hidden Service Protocol explained, plus the main attacks on Tor (traffic correlation, Sybil relays) and an optional ransomware-site survey (the group sites did not open, see report).
-- **Workshop 7 – Wazuh install.** Wazuh server with an Ubuntu agent (in place of the Windows agents), then alerts, vulnerabilities and other dashboard modules.
-- **Workshop 8 – Brute force.** Wazuh agent on Ubuntu, Nmap scan and Hydra SSH brute force from an attacker container (in place of Kali), investigated in Threat Hunting with MITRE ATT&CK mapping.
-- **Workshop 9 – MISP setup.** MISP installed in Docker, then organisation and user setup, galaxies and taxonomies, and TLP tags.
-- **Workshop 10 – MISP sharing.** A Cobalt Strike phishing report turned into a MISP event with MITRE and Malpedia clusters, file and network indicators, and three sample events.
+**Workshop 2: Person-of-interest investigation with Maltego.** A Maltego link analysis of a public figure, built from public pages and archived copies. Personal contact details are left out.
+[Report](Workshop02-Maltego/Workshop02-Maltego.md) · [Word](Workshop02-Maltego/Umar-Tolibov-2461872-6CS031-Workshop02-Maltego.docx) · [Screenshots and graphs](Workshop02-Maltego/screenshots)
 
-## Note
+## Malware and threat modelling
 
-All data comes from public sources or from labs run locally in isolated environments. Personal contact details are left out of the write-ups.
+**Workshop 3: Malware analysis with ANY.RUN.** Three samples were run in the sandbox: an AgentTesla infostealer, a DCRat remote access trojan and a third sample. Each has its process tree, indicators of compromise and MITRE ATT&CK mapping.
+[Report](Workshop03-ANYRUN/Workshop03-ANYRUN.md) · [Word](Workshop03-ANYRUN/Umar-Tolibov-2461872-6CS031-Workshop03-ANYRUN.docx) · [Screenshots](Workshop03-ANYRUN/screenshots)
+
+**Workshop 4: Threat modelling with Microsoft TMT.** A data flow diagram of a student and staff attendance portal linked to Canvas. The tool generated 52 threats. Eleven are discussed, covering all six STRIDE categories, followed by a review of the sheet's sample model.
+[Report](Workshop04-ThreatModelling/Workshop04-ThreatModelling.md) · [Word](Workshop04-ThreatModelling/Umar-Tolibov-2461872-6CS031-Workshop04-ThreatModelling.docx) · [TMT model and report](Workshop04-ThreatModelling/evidence)
+
+## Detection and monitoring
+
+**Workshop 5: Machine learning for intrusion detection.** Classifiers were compared on a personalised sample of KDD Cup 99, and XGBoost scored highest. Feature importance and RFE reduce the data to 15 features.
+[Report](Workshop05-IDS/Workshop05-IDS.md) · [Word](Workshop05-IDS/Umar-Tolibov-2461872-6CS031-Workshop05-IDS.docx) · [Notebooks](Workshop05-IDS/notebooks) · [Results](Workshop05-IDS/results)
+
+**Workshop 7: Wazuh installation and agents.** A Wazuh 4.14.11 stack with an Ubuntu agent. The report covers alert counts by severity, a vulnerability scan (no critical findings) and the dashboard's other modules.
+[Report](Workshop07-Wazuh/Workshop07-Wazuh.md) · [Word](Workshop07-Wazuh/Umar-Tolibov-2461872-6CS031-Workshop07-Wazuh.docx) · [Screenshots](Workshop07-Wazuh/screenshots)
+
+**Workshop 8: Detecting an SSH brute-force attack.** An Nmap scan and a Hydra attack were launched from an attacker container. Wazuh flagged the failed logins and the successful login that followed, and mapped them to ATT&CK.
+[Report](Workshop08-Wazuh/Workshop08-Wazuh.md) · [Word](Workshop08-Wazuh/Umar-Tolibov-2461872-6CS031-Workshop08-Wazuh.docx) · [Screenshots](Workshop08-Wazuh/screenshots)
+
+## Dark web
+
+**Workshop 6: The Hidden Service Protocol.** Explains how onion services connect clients through a rendezvous point, and covers the main attacks on Tor. An optional second task surveys a list of ransomware leak sites.
+[Report](Workshop06-DarkWeb/Workshop06-DarkWeb.md) · [Task 1 report](Workshop06-DarkWeb/Workshop06-Task1-Ransomware-Summary.md) · [Word](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-DarkWeb.docx) · [Task 1 Word](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-Task1-Ransomware-Summary.docx) · [Screenshots](Workshop06-DarkWeb/screenshots)
+
+## Intelligence sharing
+
+**Workshop 9: Setting up MISP.** MISP was installed in Docker, then the organisation, users, galaxies, taxonomies and TLP tags were configured.
+[Report](Workshop09-MISP-Setup/Workshop09-MISP-Setup.md) · [Word](Workshop09-MISP-Setup/Umar-Tolibov-2461872-6CS031-Workshop09-MISP-Setup.docx) · [Screenshots](Workshop09-MISP-Setup/screenshots)
+
+**Workshop 10: Sharing threat intelligence with MISP.** A public Cobalt Strike phishing report becomes a MISP event with ATT&CK and Malpedia clusters and file and network indicators. Three more events record samples from three malware families: Cobalt Strike, AsyncRAT and Remcos RAT.
+[Report](Workshop10-MISP/Workshop10-MISP.md) · [Word](Workshop10-MISP/Umar-Tolibov-2461872-6CS031-Workshop10-MISP.docx) · [Screenshots](Workshop10-MISP/screenshots)
+
+---
+
+## Lab environment
+
+The labs ran locally on one laptop instead of the university's Azure lab:
+
+- **Wazuh 4.14.11** and **MISP 2.5.53** ran in Docker, with an Ubuntu container as the monitored endpoint and a second container as the attacker.
+- **ANY.RUN** (online sandbox) was used for the malware analysis, and the **Microsoft Threat Modeling Tool** for Workshop 4.
+- The Workshop 5 models were trained in Python notebooks.
+
+The Wazuh and MISP reports (Workshops 7 to 10) each end with a *Changes from the lab sheet* section that lists how the setup differed from the brief.
+
+## Data and ethics
+
+All data comes from public sources or from labs run in isolated local environments. No live system was accessed without permission. Credentials found during malware analysis and personal contact details are withheld.
