@@ -58,8 +58,6 @@ The labs ran locally on one laptop instead of the university's Azure lab:
 - **ANY.RUN** (online sandbox) was used for the malware analysis, and the **Microsoft Threat Modeling Tool** for Workshop 4.
 - The Workshop 5 models were trained in Python notebooks.
 
-Workshops 8 to 10 each end with a *Changes from the lab sheet* section that lists how the setup differed from the brief.
-
 ## Data and ethics
 
 All data comes from public sources or from labs run in isolated local environments. No live system was accessed without permission. Credentials found during malware analysis and personal contact details are withheld.

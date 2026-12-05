@@ -36,7 +36,7 @@ Six containers started: `db`, `redis`, `misp-modules`, `misp-core`, `misp-nginx`
 
 ## 4. First login and configuration
 
-The default admin email is `admin@admin.test`. Its password was changed in `.env` before the first login and is not recorded here.
+The default admin email is `admin@admin.test`. Its password was changed in `.env` before the first login.
 
 **Organisation:** *Administration → Add Organisation*. Name: **University of Wolverhampton**, with a generated UUID.
 
@@ -72,11 +72,6 @@ An internal IoC list would normally be `tlp:amber+strict`, because it describes 
 ## 5. Reflection
 
 The first start was slow on a 7.6 GB RAM laptop, and resource use was not measured. In a real organisation I would run MISP on a dedicated HTTPS server and limit who can publish events.
-
-## Changes from the lab sheet
-
-- **No Ubuntu server or SSH.** MISP ran on the laptop.
-- **HTTP, not HTTPS.** No certificate was available, so MISP runs at `http://localhost`.
 
 ## References
 

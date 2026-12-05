@@ -8,8 +8,6 @@
 | Ubuntu 22.04 container | Monitored endpoint and attack target | `student` | Omitted (lab default) |
 | Ubuntu 22.04 attacker container | Hydra and Nmap, in place of Kali | Not applicable | Not applicable |
 
-Passwords are omitted deliberately.
-
 ## 2. Installing the Wazuh agent on Ubuntu
 
 The endpoint was registered from the dashboard's *Deploy new agent* wizard (DEB amd64, `default` group). The generated command was run, then the agent was started:
@@ -71,13 +69,6 @@ Rule 40112 matters most because it shows the attacker moved from failed guesses 
 ## 5. Reflection
 
 As the first run showed, a SIEM only sees what it is set up to collect. Rule 5763 flags the pattern and 40112 confirms the outcome, so 40112 takes priority. Here the source was an internal container; in a real incident I would check whether it was internal or external.
-
-## Changes from the lab sheet
-
-- **No Azure or Hyper-V.** All three machines ran as Docker containers on one laptop.
-- **Attacker.** Ubuntu 22.04 with Hydra and Nmap, in place of Kali Linux.
-- **Agent name.** `Ubuntu_lab`, not the student-number format.
-- **Username.** Hydra used `student`, the Linux user on the target, instead of a personal name.
 
 ## References
 

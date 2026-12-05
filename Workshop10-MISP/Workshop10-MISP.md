@@ -2,7 +2,7 @@
 
 ## 1. Setup
 
-The Workshop 9 instance was used; the admin password is not recorded here.
+The Workshop 9 instance was used.
 
 - **Organisation:** University of Wolverhampton.
 - **User:** the student account, with its role changed from *User* to **Org Admin**.
@@ -74,13 +74,6 @@ Event 9: Remcos RAT sample (MalwareBazaar search result).
 ## 5. Reflection
 
 One report became an event with tags, clusters and indicators. The distribution setting decides who can see it in MISP, and the TLP tag tells recipients how far they may share it. The article is public, so `tlp:clear` is correct; an internal IoC list would need `tlp:amber+strict`. The file object keeps the hashes together, and clusters make the event searchable by technique. The indicators in events 6, 7 and 9 were checked only through search results and should be verified before sharing.
-
-## Changes from the lab sheet
-
-- **Local instance.** MISP ran on the laptop.
-- **Events by API.** The events were added through MISP's API, not Freetext Import.
-- **Samples.** Found through search results.
-- **Known display issue.** The tag list page shows an *Internal Error* message below the table. The tags are enabled and applied.
 
 ## References
 
