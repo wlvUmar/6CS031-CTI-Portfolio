@@ -50,10 +50,10 @@ The configuration includes an SMTP login linked to sending stolen data:
 | Protocol | SMTP |
 | Hostname | mail.pgsu.co.id |
 | Port | 587 |
-| Username | Present (a pgsu.co.id mailbox address; withheld) |
-| Password | Present (withheld) |
+| Username | joko.wahyono@pgsu.co.id |
+| Password | Vecls16@Vezs |
 
-Values are from ANY.RUN output. The username and password belong to a third-party mailbox, so they are withheld here.
+Values are from ANY.RUN output. The username and password belong to a third-party mailbox and are recorded here as indicators of compromise.
 
 ### File IoCs (dropped files)
 
