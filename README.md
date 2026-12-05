@@ -37,8 +37,8 @@ Ten workshop write-ups. The workshops cover reconnaissance, malware analysis, th
 
 ## Dark web
 
-**Workshop 6: The Hidden Service Protocol.** Explains how onion services connect clients through a rendezvous point, and covers the main attacks on Tor. An optional second task surveys a list of ransomware leak sites.
-[Report](Workshop06-DarkWeb/Workshop06-DarkWeb.md) · [Task 1 report](Workshop06-DarkWeb/Workshop06-Task1-Ransomware-Summary.md) · [Word](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-DarkWeb.docx) · [Task 1 Word](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-Task1-Ransomware-Summary.docx) · [Screenshots](Workshop06-DarkWeb/screenshots)
+**Workshop 6: The Hidden Service Protocol.** Explains how onion services connect clients through a rendezvous point, and covers the main attacks on Tor. A second task surveys a list of ransomware leak sites.
+[Report](Workshop06-DarkWeb/Workshop06-DarkWeb.md) · [Word](Workshop06-DarkWeb/Umar-Tolibov-2461872-6CS031-Workshop06-DarkWeb.docx) · [Screenshots](Workshop06-DarkWeb/screenshots)
 
 ## Intelligence sharing
 
