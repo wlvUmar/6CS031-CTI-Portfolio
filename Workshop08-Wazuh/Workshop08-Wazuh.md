@@ -1,9 +1,5 @@
 # Workshop 8: Detecting a Brute-Force Attack with Wazuh
 
-**Student:** Umar Tolibov (2461872)
-**Module:** 6CS031 Cyber Threat Intelligence, Semester 1, 2026-27
-**Lab environment:** Docker containers on one laptop, in place of the Azure lab (see Changes from the lab sheet).
-
 ## 1. Lab machines
 
 | Machine | Role | Username | Password |

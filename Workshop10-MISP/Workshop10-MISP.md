@@ -1,9 +1,5 @@
 # Workshop 10: Threat Intelligence Sharing with MISP
 
-**Student:** Umar Tolibov (2461872)
-**Module:** 6CS031 Cyber Threat Intelligence, Semester 1, 2026-27
-**Lab environment:** MISP 2.5.53 in Docker on one laptop, at `http://localhost` (see Changes from the lab sheet).
-
 ## 1. Setup
 
 The Workshop 9 instance was used; the admin password is not recorded here.

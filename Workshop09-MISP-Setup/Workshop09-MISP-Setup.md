@@ -1,9 +1,5 @@
 # Workshop 9: Introduction to MISP – Setup
 
-**Student:** Umar Tolibov (2461872)
-**Module:** 6CS031 Cyber Threat Intelligence, Semester 1, 2026-27
-**Lab environment:** MISP 2.5.53 in Docker on one laptop, in place of the Azure Ubuntu server (see Changes from the lab sheet).
-
 ## 1. Background
 
 MISP (Malware Information Sharing Platform) is an open-source platform for collecting, storing and sharing threat intelligence such as indicators of compromise (MISP Project, 2026).

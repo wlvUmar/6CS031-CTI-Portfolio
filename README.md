@@ -58,7 +58,7 @@ The labs ran locally on one laptop instead of the university's Azure lab:
 - **ANY.RUN** (online sandbox) was used for the malware analysis, and the **Microsoft Threat Modeling Tool** for Workshop 4.
 - The Workshop 5 models were trained in Python notebooks.
 
-The Wazuh and MISP reports (Workshops 7 to 10) each end with a *Changes from the lab sheet* section that lists how the setup differed from the brief.
+Workshops 8 to 10 each end with a *Changes from the lab sheet* section that lists how the setup differed from the brief.
 
 ## Data and ethics
 

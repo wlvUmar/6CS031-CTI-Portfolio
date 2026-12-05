@@ -1,9 +1,5 @@
 # Workshop 7: Introduction to Wazuh – Installation and Agent Configuration
 
-**Student:** Umar Tolibov (2461872)
-**Module:** 6CS031 Cyber Threat Intelligence, Semester 1, 2026-27
-**Lab environment:** Docker containers on one laptop, in place of the Azure lab (see Changes from the lab sheet).
-
 ## 1. Setup and deployment
 
 Wazuh is an open-source security platform. The manager receives events from agents, the indexer stores alerts, and the dashboard displays them.
@@ -16,7 +12,7 @@ The stack was started from the official `wazuh-docker` project (single-node, ver
 
 **Q1. Monitored endpoints**
 
-One endpoint: `Ubuntu_lab` (agent 001). Agent 000 is the Wazuh manager itself.
+**Endpoints monitored:** 1 (`Ubuntu_lab`).
 
 | Agent ID | Name | IP address | Operating system | Status | Agent version |
 |---|---|---|---|---|---|
@@ -29,7 +25,7 @@ One endpoint: `Ubuntu_lab` (agent 001). Agent 000 is the Wazuh manager itself.
 
 **Q2. Alerts per endpoint and their causes**
 
-Rule levels run from 0 to 15. The lab sheet does not define severity bands, so the bands below are those the Wazuh dashboard uses. Counts cover the last 24 hours.
+Wazuh rule levels run from 0 to 15, and the dashboard groups them into the bands below. Counts cover the last 24 hours.
 
 | Endpoint | Critical (15+) | High (12–14) | Medium (7–11) | Low (0–6) |
 |---|---|---|---|---|
@@ -59,12 +55,7 @@ No critical vulnerabilities were shown, so there were no critical CVEs to resear
 
 ## 6. Reflection
 
-The main practical benefit is that rule levels reduce a noisy event stream to a shorter list an analyst can act on. The 11 GB vulnerability feed took about three hours to import on a spinning disk before the first scan could run. For a real deployment, disk speed and capacity should be planned in advance.
-
-## Changes from the lab sheet
-
-- **No Azure lab, no Windows endpoints.** Docker containers on one laptop; the only endpoint is Ubuntu 22.04.
-- **Agent name.** `Ubuntu_lab`, not the student-number format.
+The main practical benefit is that rule levels reduce a noisy event stream to a shorter list an analyst can act on. The vulnerability scan showed that even a newly installed endpoint carries known CVEs, so package versions need regular checking.
 
 ## References
 
