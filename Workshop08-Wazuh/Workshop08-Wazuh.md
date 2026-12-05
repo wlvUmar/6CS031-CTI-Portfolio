@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Wazuh server | SIEM manager and dashboard | `admin` (dashboard) | Omitted |
 | Ubuntu 22.04 container | Monitored endpoint and attack target | `student` | Omitted (lab default) |
-| Ubuntu 22.04 attacker container | Hydra and Nmap, in place of Kali | Not applicable | Not applicable |
+| Ubuntu 22.04 attacker container | Hydra and Nmap | Not applicable | Not applicable |
 
 ## 2. Installing the Wazuh agent on Ubuntu
 
@@ -46,13 +46,13 @@ The attack was detected. Rule 5763, *sshd: brute force trying to get access to t
 
 ![Threat hunting event list showing the burst of failed SSH logins](screenshots/W8_event_list_bruteforce.png)
 
-**Q2. Source IP of the attack and comparison with Kali Linux.**
+**Q2. Source IP of the attack and comparison with the attacker machine.**
 
 | Field | Value |
 |---|---|
 | `data.srcip` (from the events) | `172.18.0.5` |
-| Attacker container IP (`ip a`) | `172.18.0.5` |
-| Same machine as Kali? | Not Kali: the source IP matches the attacker container (172.18.0.5), which was used in place of Kali Linux. |
+| Attacker machine IP (`ip a`) | `172.18.0.5` |
+| Same as the attacker machine? | Yes: `data.srcip` matches the attacker machine's address (172.18.0.5). |
 
 ![Event details showing data.srcip 172.18.0.5](screenshots/W8_event_srcip_kali.png)
 

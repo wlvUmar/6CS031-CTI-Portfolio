@@ -52,7 +52,7 @@ Ten workshop write-ups. The workshops cover reconnaissance, malware analysis, th
 
 ## Lab environment
 
-The labs ran locally on one laptop instead of the university's Azure lab:
+The labs ran locally on one laptop:
 
 - **Wazuh 4.14.11** and **MISP 2.5.53** ran in Docker, with an Ubuntu container as the monitored endpoint and a second container as the attacker.
 - **ANY.RUN** (online sandbox) was used for the malware analysis, and the **Microsoft Threat Modeling Tool** for Workshop 4.

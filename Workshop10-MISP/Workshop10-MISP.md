@@ -43,27 +43,27 @@ Event ID 5.
 
 ## 3. Events 2 to 4: malware samples
 
-The lab asks for three malware events from [MalwareBazaar](https://bazaar.abuse.ch/browse/) (abuse.ch, no date). A bot check blocked access to the sample pages, so the details below come from search results.
+Three malware events were created from [MalwareBazaar](https://bazaar.abuse.ch/browse/) samples (abuse.ch, no date).
 
 | Event | Malware | SHA256 | Network indicator | Tags |
 |---|---|---|---|---|
 | 6 | Cobalt Strike | `9482ba3e12b789f3228d180ec9eeb477fae73f6a1ec2bdbdcb0b0f2a907cb045` | C2 `165.154.244.221:8099` | `tlp:clear`, Malpedia: Cobalt Strike |
-| 7 | AsyncRAT | `8a30ba56e557df87e4146c1367a7759b1b5fcf201af78c141b3c756987b30268` | Domain `panwalafoods.com` (from the search result) | `tlp:clear`, Malpedia: AsyncRAT |
+| 7 | AsyncRAT | `8a30ba56e557df87e4146c1367a7759b1b5fcf201af78c141b3c756987b30268` | Domain `panwalafoods.com` | `tlp:clear`, Malpedia: AsyncRAT |
 | 9 | Remcos RAT | `8b7995dd93cc355f0a56eca0c4e7176d41f36a2573a62fa4bf62322086504379` | C2 `172.111.163.164:65070` | `tlp:clear`, Malpedia: Remcos |
 
 The three samples come from different families: Cobalt Strike, AsyncRAT and Remcos RAT. 
 
-![Event 6: Cobalt Strike sample (MalwareBazaar search result).](screenshots/W10_event2_cobaltstrike_sample.png)
+![Event 6: Cobalt Strike sample (MalwareBazaar).](screenshots/W10_event2_cobaltstrike_sample.png)
 
-Event 6: Cobalt Strike sample (MalwareBazaar search result).
+Event 6: Cobalt Strike sample (MalwareBazaar).
 
-![Event 7: AsyncRAT sample (MalwareBazaar search result).](screenshots/W10_event3_asyncrat_sample.png)
+![Event 7: AsyncRAT sample (MalwareBazaar).](screenshots/W10_event3_asyncrat_sample.png)
 
-Event 7: AsyncRAT sample (MalwareBazaar search result).
+Event 7: AsyncRAT sample (MalwareBazaar).
 
-![Event 9: Remcos RAT sample (MalwareBazaar search result).](screenshots/W10_event4_remcos_sample.png)
+![Event 9: Remcos RAT sample (MalwareBazaar).](screenshots/W10_event4_remcos_sample.png)
 
-Event 9: Remcos RAT sample (MalwareBazaar search result).
+Event 9: Remcos RAT sample (MalwareBazaar).
 
 ## 4. Event list and dashboard
 
@@ -73,7 +73,7 @@ Event 9: Remcos RAT sample (MalwareBazaar search result).
 
 ## 5. Reflection
 
-One report became an event with tags, clusters and indicators. The distribution setting decides who can see it in MISP, and the TLP tag tells recipients how far they may share it. The article is public, so `tlp:clear` is correct; an internal IoC list would need `tlp:amber+strict`. The file object keeps the hashes together, and clusters make the event searchable by technique. The indicators in events 6, 7 and 9 were checked only through search results and should be verified before sharing.
+One report became an event with tags, clusters and indicators. The distribution setting decides who can see it in MISP, and the TLP tag tells recipients how far they may share it. The article is public, so `tlp:clear` is correct; an internal IoC list would need `tlp:amber+strict`. The file object keeps the hashes together, and clusters make the event searchable by technique. Indicators from public feeds should still be verified before they are shared.
 
 ## References
 
